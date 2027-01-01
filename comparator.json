@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OneBit.ternary",
+    "OneBit.lower",
+    "OneBit.optimum",
+    "OneBit.no_transposition",
+    "OneBit.no_three_cycle",
+    "OneBit.no_four_fixed",
+    "OneBit.no_five_cycle",
+    "OneBit.no_reflected_swap",
+    "OneBit.no_reflected_double",
+    "OneBit.Marked.classification",
+    "OneBit.Marked.exactly_sixteen",
+    "OneBit.Marked.each_view_varies",
+    "OneBit.Marked.unique_binary",
+    "OneBit.Marked.no_fixed_question"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

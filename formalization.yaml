@@ -1,0 +1,172 @@
+version: v0.4
+project:
+  name: A one-bit protocol and symmetry obstructions for five sages in a row
+  description: Five named writers in a row announce only symbol multiplicities. A designated
+    writer asks a neighbour-dependent Boolean question about their own seat. Three symbols
+    suffice even if the answer is forgotten, and fewer cannot work. For the four fixed ordinary
+    rules, the solution classifies all sixteen completions and proves uniqueness of the binary
+    completion. It also excludes specific symmetries.
+  authors:
+  - Zhihan Wang
+  responsible_maintainers:
+  - Zhihan Wang
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A05
+sources:
+- title: A one-bit protocol and symmetry obstructions for five sages in a row
+  type: paper
+  id: hexagon:2701.00109v1
+  location: https://hexagonmath.org/2701.00109v1
+  contributors:
+  - name: Zhihan Wang
+    role: Project initiator and public contributor who requested formalization
+  relationship: formalizes
+  license: HEX 1.0
+  note: The paper and its Lean companion were developed together. The public deposit claims
+    no human authorship and reports no human understanding at deposit. Its source license
+    is separate from this repository.
+- title: Sages and Their Anonymous Slips
+  authors:
+  - T. Khovanova
+  - K. Knop
+  id: https://arxiv.org/abs/2610.33032v1
+  type: paper
+  relationship: background
+  note: Question 12 motivates the problem. The construction here uses one extra answer.
+related_formalizations:
+- id: https://hexagonmath.org/src/2701.00109v1/anc
+  relationship: adapts
+  note: Port of FiveSages.lean, SHA-256 67768c825adb7c4a9dc3f4ed41e515a6d2cdfdc6b73ea5a0a660199056731ecd.
+    See the scope and fidelity fields for coverage.
+status:
+  scope: Construction and lower bound, the fixed-table classification and selected symmetry
+    obstructions. The unrestricted problem without seat information remains open in this
+    work.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  deliberate_challenge_holes: 14
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: The agent discovered the protocol, wrote the proofs and manuscript, implemented
+      the Lean development and prepared the C and Python searches. The original Lean project
+      uses Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+    prompting_notes: The human contributor selected the problem and requested formalization.
+    cost:
+      spend_usd: not tracked
+      wall_time: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: A later agent session checked the source, ported the proof to Lean 4.38.0-rc2,
+      prepared the Challenge, metadata and documentation, and ran local checks. See VERIFICATION.md
+      for the evidence and limits.
+    prompting_notes: Wang requested Palomar preparation, accepted responsibility for maintenance
+      and authorized the Apache-2.0 release.
+    cost:
+      spend_usd: not tracked
+      wall_time: not tracked
+  spend_usd: not tracked
+  notes: Zhihan Wang receives project credit for initiating and maintaining the work. OpenAI
+    Codex performed the mathematical research, proof construction, manuscript preparation,
+    Lean implementation and automated checks for this contribution. No human proof development
+    or human mathematical review is claimed. GPT-6 is the public model label.
+fidelity:
+  divergences: Rows use zero-based seats and names. The boundary has code 5. Winning tables
+    are classified on 44 valid slots. Binary means at most two outputs for each ordered interior
+    view. The separate C and Python searches, full stabilizer claim, transitive census, global
+    equivalences and entropy computation are outside these Lean targets.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6), local preparation
+  notes: Automated checks and an agent comparison of statements with the paper. No human
+    or peer review is claimed. Kernel checks do not establish originality or certify agreement
+    with prose.
+alignment:
+  namespace: OneBit
+  statements:
+  - source: Choosing which end to test
+    lean: OneBit.ternary
+    module: Solution
+    status: proved
+    note: The explicit ternary rule decodes from the ordinary view and bag alone.
+  - source: The question, lower bound
+    lean: OneBit.lower
+    module: Solution
+    status: proved
+    note: At least three symbols even with seat-labelled writing and decoding.
+  - source: The question, one-bit theorem
+    lean: OneBit.optimum
+    module: Solution
+    status: proved
+    note: Existence and optimality in the specified Boolean model.
+  - source: Symmetries without seat information, swap lemma
+    lean: OneBit.no_transposition
+    module: Solution
+    status: proved
+    note: No exchange of two names with an involutive symbol map under Labelled.
+  - source: Symmetries without seat information
+    lean: OneBit.no_three_cycle
+    module: Solution
+    status: proved
+    note: No three-cycle law under Labelled.
+  - source: Symmetries without seat information
+    lean: OneBit.no_four_fixed
+    module: Solution
+    status: proved
+    note: No four-cycle preserving all symbols under Forgets.
+  - source: Symmetries without seat information
+    lean: OneBit.no_five_cycle
+    module: Solution
+    status: proved
+    note: No five-cycle law under Forgets.
+  - source: Symmetries without seat information
+    lean: OneBit.no_reflected_swap
+    module: Solution
+    status: proved
+    note: Reversal with a single swap and unchanged symbols is obstructed.
+  - source: Symmetries without seat information
+    lean: OneBit.no_reflected_double
+    module: Solution
+    status: proved
+    note: Reversal with two disjoint swaps and unchanged symbols is obstructed.
+  - source: The sixteen completions, admissibility
+    lean: OneBit.Marked.classification
+    module: Solution
+    status: proved
+    note: Both reading conventions give exactly the slotwise admissible tables.
+  - source: The sixteen completions, count
+    lean: OneBit.Marked.exactly_sixteen
+    module: Solution
+    status: proved
+    note: An explicit equivalence with four independent Boolean choices.
+  - source: The sixteen completions, interior seats
+    lean: OneBit.Marked.each_view_varies
+    module: Solution
+    status: proved
+    note: First and last interior outputs differ for every interior view.
+  - source: The sixteen completions, binary case
+    lean: OneBit.Marked.unique_binary
+    module: Solution
+    status: proved
+    note: Only the canonical winning table needs at most two outputs per view.
+  - source: The sixteen completions, fixed question
+    lean: OneBit.Marked.no_fixed_question
+    module: Solution
+    status: proved
+    note: No one Boolean function of the interior seat works for every neighbour pair.
+acknowledgements: Lean, Mathlib and their contributors. External works and dependencies retain
+  their own licenses.
