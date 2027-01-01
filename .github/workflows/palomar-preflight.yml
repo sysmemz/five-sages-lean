@@ -1,0 +1,23 @@
+name: Palomar full preflight
+run-name: Palomar full preflight for 26e5cd2e7477
+
+on:
+  push:
+    branches: [palomar-preflight]
+    paths: ['.github/workflows/palomar-preflight.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      # Check the exact public source commit, independent of this workflow branch.
+      commit: '26e5cd2e7477f0f864e17e4d1b8e5b5ba63a52b3'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: '26e5cd2e7477'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
